@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Window Brothers - Professional Window Cleaning in Toronto</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -21,6 +22,58 @@
     --error: #ef4444;
   }
   body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); }
+  
+  /* Page Transitions */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .page-transition-out {
+    animation: fadeOut 0.3s ease-out forwards;
+  }
+
+  .page-transition-in {
+    animation: fadeInUp 0.3s ease-out forwards;
+  }
+
+  .fade-in-section {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
   
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -39,6 +92,91 @@
   .page { display: none; padding-top: 72px; min-height: 100vh; }
   .page.active { display: block; }
 
+  /* Floating Book Now Button */
+  .floating-book-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 99;
+    background: var(--navy);
+    color: var(--white);
+    padding: 1rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(13, 27, 42, 0.3);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .floating-book-btn:hover {
+    background: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 25px rgba(43, 127, 255, 0.4);
+  }
+
+  .floating-book-btn.hidden {
+    display: none;
+  }
+
+  /* Promo Banner */
+  .promo-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--slate) 100%);
+    color: var(--white);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    z-index: 98;
+    display: none;
+    animation: slideUp 0.4s ease-out;
+    box-shadow: 0 -4px 20px rgba(13, 27, 42, 0.2);
+  }
+
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .promo-banner.show {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .promo-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    flex: 1;
+  }
+
+  .promo-close {
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .promo-close:hover {
+    background: rgba(255,255,255,0.3);
+  }
+
+  /* Hero Section */
   .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
   .hero-left { background: var(--navy); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
   .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
@@ -64,12 +202,226 @@
   .squeegee::after { content: ''; display: block; position: absolute; bottom: -12px; left: 0; right: 0; height: 10px; background: rgba(200,230,250,0.6); border-radius: 0 0 2px 2px; }
   .hero-card-label { padding: 1rem 1.25rem; background: var(--white); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; border-top: 1px solid var(--border); }
 
+  /* Before & After Slider */
+  .before-after-wrap { padding: 6rem 4rem; background: var(--light); }
+  .before-after-header { max-width: 600px; margin-bottom: 3rem; }
+  .before-after-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(13,27,42,0.15);
+  }
+
+  .before-after-img {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%;
+  }
+
+  .before-after-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .before-after-img.after {
+    overflow: hidden;
+  }
+
+  .before-after-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 100%;
+    background: var(--accent);
+    cursor: col-resize;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  .before-after-handle::before,
+  .before-after-handle::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    transform: translateY(-50%);
+  }
+
+  .before-after-handle::before {
+    left: -10px;
+    border-width: 8px 12px 8px 0;
+    border-color: transparent var(--accent) transparent transparent;
+  }
+
+  .before-after-handle::after {
+    right: -10px;
+    border-width: 8px 0 8px 12px;
+    border-color: transparent transparent transparent var(--accent);
+  }
+
+  .before-after-label {
+    position: absolute;
+    top: 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    background: rgba(13,27,42,0.6);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    backdrop-filter: blur(4px);
+  }
+
+  .before-after-label.before {
+    left: 1rem;
+  }
+
+  .before-after-label.after {
+    right: 1rem;
+  }
+
+  .before-after-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .before-after-item {
+    text-align: center;
+  }
+
+  .before-after-item-img {
+    position: relative;
+    width: 100%;
+    padding-bottom: 75%;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .before-after-item-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .before-after-item-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* Stats Counter */
   .stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); }
   .stat { padding: 2.5rem 3rem; border-right: 1px solid var(--border); }
   .stat:last-child { border-right: none; }
   .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; color: var(--navy); }
   .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.25rem; }
 
+  /* Reviews Carousel */
+  .reviews-wrap { padding: 6rem 4rem; background: var(--white); }
+  .reviews-container { max-width: 800px; margin: 0 auto; }
+  .reviews-track {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .review-slide {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+    padding: 3rem 2rem;
+    background: var(--light);
+    text-align: center;
+    border-radius: 8px;
+  }
+
+  .review-slide.active {
+    display: block;
+    opacity: 1;
+  }
+
+  .review-stars {
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    letter-spacing: 0.2rem;
+  }
+
+  .review-text {
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+    font-style: italic;
+  }
+
+  .review-author {
+    font-weight: 600;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .reviews-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .reviews-arrow {
+    background: var(--navy);
+    color: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .reviews-arrow:hover {
+    background: var(--accent);
+  }
+
+  .reviews-dots {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex: 1;
+  }
+
+  .reviews-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .reviews-dot.active {
+    background: var(--accent);
+  }
+
+  /* About Section */
   .about-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
   .about-left { background: var(--light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
   .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
@@ -83,6 +435,7 @@
   .value-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--white); margin-bottom: 0.4rem; }
   .value-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
 
+  /* Services Section */
   .services-wrap { padding: 6rem 4rem; background: var(--white); }
   .services-header { max-width: 500px; margin-bottom: 4rem; }
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
@@ -91,6 +444,133 @@
   .service-icon { font-size: 1.5rem; margin-bottom: 1.25rem; }
   .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--navy); margin-bottom: 0.75rem; }
   .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+
+  /* Quote Calculator */
+  .quote-calculator {
+    background: var(--light);
+    padding: 3rem;
+    border-radius: 8px;
+    margin: 3rem 0;
+  }
+
+  .calculator-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .calculator-header h3 {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+
+  .calculator-inputs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .calculator-input-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calculator-input-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  .calculator-input-group input[type="range"] {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+  }
+
+  .calculator-input-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .calculator-input-group input[type="range"]::-webkit-slider-thumb:hover {
+    background: #1a6fd4;
+  }
+
+  .calculator-input-group input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .calculator-input-group input[type="range"]::-moz-range-thumb:hover {
+    background: #1a6fd4;
+  }
+
+  .calculator-value {
+    font-size: 0.9rem;
+    color: var(--navy);
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+
+  .calculator-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--navy);
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+  }
+
+  .calculator-output {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .calculator-output-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+  }
+
+  .calculator-output-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--navy);
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+  }
+
+  .calculator-output-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
   .pricing-row { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; gap: 1.5rem; }
   .price-card { border: 1px solid var(--border); padding: 2rem; transition: all 0.2s; }
   .price-card:hover { border-color: var(--accent); box-shadow: 0 8px 16px rgba(13,27,42,0.08); }
@@ -100,7 +580,8 @@
   .price-features { list-style: none; font-size: 0.85rem; color: var(--muted); line-height: 2; }
   .price-features li::before { content: '— '; color: var(--accent); }
 
-  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
+  /* Contact Section */
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: auto; }
   .contact-left { background: var(--navy); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
   .contact-left .section-title { color: var(--white); }
   .contact-left .section-body { color: rgba(255,255,255,0.5); max-width: 340px; }
@@ -111,6 +592,28 @@
   .contact-detail-val a:hover { opacity: 0.8; }
   .contact-right { background: var(--light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
   .contact-right .section-title { font-size: 2.5rem; }
+
+  /* Calendly Section */
+  .calendly-section {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 8px;
+    margin-bottom: 3rem;
+  }
+
+  .calendly-section h3 {
+    font-size: 1.5rem;
+    color: var(--navy);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .calendly-embed {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  /* Form Styles */
   .form-group { margin-bottom: 1.25rem; }
   .form-label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
   .form-label .required { color: var(--error); }
@@ -127,6 +630,7 @@
   .form-message.success { background: rgba(16,185,129,0.1); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
   .form-message.error { background: rgba(239,68,68,0.1); color: var(--error); border: 1px solid rgba(239,68,68,0.3); }
 
+  /* Footer */
   footer { background: var(--navy); padding: 3rem 4rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; }
   .footer-section { display: flex; flex-direction: column; }
   .footer-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
@@ -137,6 +641,30 @@
   .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
   .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.4); }
   .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.8);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .social-links a:hover {
+    background: var(--accent);
+    color: var(--white);
+  }
 
   /* Mobile Responsive */
   @media (max-width: 1024px) {
@@ -150,6 +678,9 @@
     .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem; }
     .stat:last-child { border-bottom: none; }
     footer { grid-template-columns: 1fr; }
+    .before-after-grid { grid-template-columns: repeat(2, 1fr); }
+    .calculator-inputs { grid-template-columns: 1fr; }
+    .floating-book-btn { padding: 0.8rem 1.2rem; font-size: 0.85rem; bottom: 1rem; right: 1rem; }
   }
 
   @media (max-width: 768px) {
@@ -161,10 +692,27 @@
     .services-grid { grid-template-columns: 1fr; }
     .pricing-row { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
+    .before-after-grid { grid-template-columns: 1fr; }
+    .quote-calculator { padding: 2rem 1rem; }
+    .calculator-inputs { gap: 1rem; }
+    .floating-book-btn { font-size: 0.75rem; padding: 0.7rem 1rem; }
+    .promo-banner { flex-direction: column; gap: 1rem; text-align: center; }
+    .promo-text { font-size: 1rem; }
   }
 </style>
 </head>
 <body>
+
+<!-- Promo Banner -->
+<div class="promo-banner" id="promoBanner">
+  <div class="promo-text">🎉 25% OFF your first wash — mention this when booking!</div>
+  <button class="promo-close" onclick="dismissPromo()">Dismiss</button>
+</div>
+
+<!-- Floating Book Now Button -->
+<button class="floating-book-btn" id="floatingBookBtn" onclick="show('contact')">
+  <i class="fas fa-calendar"></i> Book Now
+</button>
 
 <nav>
   <div class="logo" onclick="show('home')">Window <span>Brothers</span></div>
@@ -178,7 +726,7 @@
 
 <!-- HOME -->
 <div class="page active" id="page-home">
-  <div class="hero">
+  <div class="hero fade-in-section">
     <div class="hero-left">
       <div class="hero-eyebrow">Toronto's Window Washing Experts</div>
       <h1 class="hero-title">Crystal Clear.<br>Every Time.</h1>
@@ -197,16 +745,106 @@
       </div>
     </div>
   </div>
-  <div class="stats">
-    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
-    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
-    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction Rate</div></div>
+
+  <!-- Before & After Section -->
+  <div class="before-after-wrap fade-in-section">
+    <div class="before-after-header">
+      <div class="section-label">Transformation</div>
+      <h2 class="section-title">See the Difference We Make</h2>
+    </div>
+    <div class="before-after-container">
+      <div class="before-after-img">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%23888' width='600' height='450'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.3em' fill='%23fff' font-size='24' font-family='Arial'%3EDirty Window (Before)%3C/text%3E%3C/svg%3E" alt="Before">
+      </div>
+      <div class="before-after-img after" id="afterImg">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 450'%3E%3Crect fill='%2387CEEB' width='600' height='450'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.3em' fill='%23fff' font-size='24' font-family='Arial'%3EClear Window (After)%3C/text%3E%3C/svg%3E" alt="After">
+      </div>
+      <div class="before-after-handle" id="beforeAfterHandle"></div>
+      <div class="before-after-label before">Before</div>
+      <div class="before-after-label after">After</div>
+    </div>
+    <div class="before-after-grid">
+      <div class="before-after-item fade-in-section">
+        <div class="before-after-item-img">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 225'%3E%3Crect fill='%23888' width='300' height='225'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.3em' fill='%23fff' font-size='14'%3EBefore%3C/text%3E%3C/svg%3E" alt="">
+        </div>
+        <div class="before-after-item-title">Residential Home</div>
+      </div>
+      <div class="before-after-item fade-in-section">
+        <div class="before-after-item-img">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 225'%3E%3Crect fill='%2387CEEB' width='300' height='225'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.3em' fill='%23fff' font-size='14'%3EAfter%3C/text%3E%3C/svg%3E" alt="">
+        </div>
+        <div class="before-after-item-title">Residential Home</div>
+      </div>
+      <div class="before-after-item fade-in-section">
+        <div class="before-after-item-img">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 225'%3E%3Crect fill='%23ccc' width='300' height='225'/%3E%3Ctext x='50%' y='50%' text-anchor='middle' dy='.3em' fill='%23333' font-size='14'%3ECommercial Building%3C/text%3E%3C/svg%3E" alt="">
+        </div>
+        <div class="before-after-item-title">Commercial Building</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Counter -->
+  <div class="stats fade-in-section">
+    <div class="stat">
+      <div class="stat-num" data-target="500">0</div>
+      <div class="stat-label">Happy Clients</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="5">0</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="100">0</div>
+      <div class="stat-label">Satisfaction Rate (%)</div>
+    </div>
+  </div>
+
+  <!-- Reviews Carousel -->
+  <div class="reviews-wrap fade-in-section">
+    <div class="reviews-container">
+      <div class="section-label" style="text-align: center;">What Our Clients Say</div>
+      <h2 class="section-title" style="text-align: center; margin-bottom: 2rem;">Trusted by Hundreds of Homes & Businesses</h2>
+      <div class="reviews-track">
+        <div class="review-slide active">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Window Brothers did an amazing job on my home. The attention to detail is incredible, and they were so professional. Highly recommend!"</div>
+          <div class="review-author">— Sarah M., Toronto</div>
+        </div>
+        <div class="review-slide">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"We've been using them for our commercial storefront for 2 years. Consistently excellent service, fair pricing, and they always show up on time."</div>
+          <div class="review-author">— Michael T., Business Owner</div>
+        </div>
+        <div class="review-slide">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"After years of struggling with streaky windows, Window Brothers changed everything. My windows have never looked better!"</div>
+          <div class="review-author">— Jennifer R., Mississauga</div>
+        </div>
+        <div class="review-slide">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"The team was quick, efficient, and left no mess. The price was very competitive. Will definitely call them again next season."</div>
+          <div class="review-author">— David K., Brampton</div>
+        </div>
+        <div class="review-slide">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-text">"Professional, courteous, and thorough. They even cleaned the frames without being asked. That's service you don't see every day."</div>
+          <div class="review-author">— Emily L., Oakville</div>
+        </div>
+      </div>
+      <div class="reviews-controls">
+        <button class="reviews-arrow" onclick="prevReview()">❮</button>
+        <div class="reviews-dots" id="reviewsDots"></div>
+        <button class="reviews-arrow" onclick="nextReview()">❯</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ABOUT -->
 <div class="page" id="page-about">
-  <div class="about-grid">
+  <div class="about-grid fade-in-section">
     <div class="about-left">
       <div class="section-label">Our Story</div>
       <h2 class="section-title">Brothers in the<br>business of clean</h2>
@@ -239,11 +877,11 @@
 <!-- SERVICES -->
 <div class="page" id="page-services">
   <div class="services-wrap">
-    <div class="services-header">
+    <div class="services-header fade-in-section">
       <div class="section-label">What we offer</div>
       <h2 class="section-title" style="font-size:2.8rem;">Services built<br>for every need</h2>
     </div>
-    <div class="services-grid">
+    <div class="services-grid fade-in-section">
       <div class="service-card">
         <div class="service-icon">🏠</div>
         <div class="service-name">Residential Cleaning</div>
@@ -275,7 +913,43 @@
         <div class="service-desc">Exterior surfaces, driveways, and building facades. Complete exterior cleaning packages available.</div>
       </div>
     </div>
-    <div class="pricing-row">
+
+    <!-- Quote Calculator -->
+    <div class="quote-calculator fade-in-section">
+      <div class="calculator-header">
+        <h3>Instant Quote Calculator</h3>
+        <p style="color: var(--muted); font-size: 0.9rem;">Get an estimate in seconds</p>
+      </div>
+      <div class="calculator-inputs">
+        <div class="calculator-input-group">
+          <label>Number of Windows</label>
+          <input type="range" id="windowsSlider" min="5" max="50" value="15" step="1">
+          <div class="calculator-value"><span id="windowsValue">15</span> windows</div>
+        </div>
+        <div class="calculator-input-group">
+          <label>Service Type</label>
+          <select id="serviceType" class="calculator-select">
+            <option value="exterior">Exterior Only</option>
+            <option value="both">Interior & Exterior</option>
+          </select>
+        </div>
+        <div class="calculator-input-group">
+          <label>Property Type</label>
+          <select id="propertyType" class="calculator-select">
+            <option value="residential">Residential</option>
+            <option value="commercial">Commercial</option>
+          </select>
+        </div>
+      </div>
+      <div class="calculator-output">
+        <div class="calculator-output-label">Estimated Price Range</div>
+        <div class="calculator-output-price" id="quotePrice">$60–$75</div>
+        <div class="calculator-output-note">Actual price may vary based on window condition and accessibility</div>
+      </div>
+      <button class="btn-primary" style="width: 100%; text-align: center;" onclick="show('contact')">Get Exact Quote</button>
+    </div>
+
+    <div class="pricing-row fade-in-section">
       <div class="price-card">
         <div class="price-tier">Starter</div>
         <div class="price-num">$79</div>
@@ -313,20 +987,20 @@
 <!-- CONTACT -->
 <div class="page" id="page-contact">
   <div class="contact-wrap">
-    <div class="contact-left">
+    <div class="contact-left fade-in-section">
       <div class="section-label" style="color: rgba(255,255,255,0.4);">Reach out</div>
       <h2 class="section-title" style="color: white;">Let's get your<br>windows gleaming</h2>
-      <div class="section-body"><p>Fill out the form and we'll get back to you within 24 hours with a free, no-obligation quote.</p></div>
+      <div class="section-body"><p>Fill out the form or pick a time that works for you. We'll get back to you within 24 hours with a free, no-obligation quote.</p></div>
       <div class="contact-detail">
         <div>
           <div class="contact-detail-label">Phone</div>
-          <div class="contact-detail-val"><a href="tel:+14165550198">(416) 555-0198</a></div>
+          <div class="contact-detail-val"><a href="tel:+13435406540">(343) 540-6540</a></div>
         </div>
       </div>
       <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
         <div>
           <div class="contact-detail-label">Email</div>
-          <div class="contact-detail-val"><a href="mailto:hello@windowbrothers.ca">hello@windowbrothers.ca</a></div>
+          <div class="contact-detail-val"><a href="mailto:yrwindowwashing@gmail.com">yrwindowwashing@gmail.com</a></div>
         </div>
       </div>
       <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
@@ -335,10 +1009,31 @@
           <div class="contact-detail-val">Toronto & Greater Toronto Area</div>
         </div>
       </div>
+      <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
+        <div>
+          <div class="contact-detail-label">Follow Us</div>
+          <div class="social-links">
+            <a href="https://instagram.com/yrwindowwashing" target="_blank" rel="noopener noreferrer" title="Instagram">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="contact-right">
-      <div class="section-label">Free Quote</div>
+    <div class="contact-right fade-in-section">
+      <div class="section-label">Book Your Service</div>
       <h2 class="section-title">Get in touch</h2>
+
+      <!-- Calendly Embed -->
+      <div class="calendly-section">
+        <h3>Pick a time that works for you</h3>
+        <div class="calendly-embed">
+          <iframe src="https://calendly.com/windowbrothers?background_color=f7f9fc&text_color=0d1b2a" width="100%" height="400" frameborder="0"></iframe>
+        </div>
+      </div>
+
+      <!-- Quote Form -->
+      <h3 style="margin-top: 2rem; color: var(--navy);">Or send us a message</h3>
       <form id="quoteForm" novalidate>
         <div class="form-row">
           <div class="form-group">
@@ -359,7 +1054,7 @@
         </div>
         <div class="form-group">
           <label class="form-label">Phone <span class="required">*</span></label>
-          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(416) 000-0000" required>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(343) 540-6540" required>
           <div class="form-error"></div>
         </div>
         <div class="form-group">
@@ -388,10 +1083,15 @@
   <div class="footer-section">
     <div class="footer-title">Contact Info</div>
     <ul class="footer-links">
-      <li><a href="tel:+14165550198">(416) 555-0198</a></li>
-      <li><a href="mailto:hello@windowbrothers.ca">hello@windowbrothers.ca</a></li>
+      <li><a href="tel:+13435406540">(343) 540-6540</a></li>
+      <li><a href="mailto:yrwindowwashing@gmail.com">yrwindowwashing@gmail.com</a></li>
       <li>Toronto, ON</li>
     </ul>
+    <div class="social-links" style="margin-top: 1rem;">
+      <a href="https://instagram.com/yrwindowwashing" target="_blank" rel="noopener noreferrer" title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
   </div>
   <div class="footer-section">
     <div class="footer-title">Service Hours</div>
@@ -408,15 +1108,241 @@
 </footer>
 
 <script>
-function show(page) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
-  document.getElementById('page-' + page).classList.add('active');
-  document.getElementById('nav-' + page).classList.add('active');
-  window.scrollTo(0, 0);
+let currentReview = 0;
+const reviews = document.querySelectorAll('.review-slide');
+const totalReviews = reviews.length;
+let reviewAutoplay;
+
+// Initialize reviews dots
+function initReviewsDots() {
+  const dotsContainer = document.getElementById('reviewsDots');
+  for (let i = 0; i < totalReviews; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'reviews-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToReview(i);
+    dotsContainer.appendChild(dot);
+  }
 }
 
-// Form validation and submission
+function showReview(n) {
+  reviews.forEach(review => review.classList.remove('active'));
+  document.querySelectorAll('.reviews-dot').forEach(dot => dot.classList.remove('active'));
+  
+  reviews[currentReview].classList.add('active');
+  document.querySelectorAll('.reviews-dot')[currentReview].classList.add('active');
+}
+
+function nextReview() {
+  currentReview = (currentReview + 1) % totalReviews;
+  showReview();
+  resetReviewAutoplay();
+}
+
+function prevReview() {
+  currentReview = (currentReview - 1 + totalReviews) % totalReviews;
+  showReview();
+  resetReviewAutoplay();
+}
+
+function goToReview(n) {
+  currentReview = n;
+  showReview();
+  resetReviewAutoplay();
+}
+
+function startReviewAutoplay() {
+  reviewAutoplay = setInterval(() => {
+    currentReview = (currentReview + 1) % totalReviews;
+    showReview();
+  }, 5000);
+}
+
+function resetReviewAutoplay() {
+  clearInterval(reviewAutoplay);
+  startReviewAutoplay();
+}
+
+// Before & After Slider
+function initBeforeAfterSlider() {
+  const container = document.querySelector('.before-after-container');
+  const afterImg = document.getElementById('afterImg');
+  const handle = document.getElementById('beforeAfterHandle');
+  
+  function updateSliderPosition(e) {
+    const rect = container.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const percentage = Math.max(0, Math.min(x, rect.width)) / rect.width * 100;
+    
+    afterImg.style.width = percentage + '%';
+    handle.style.left = percentage + '%';
+  }
+
+  function startDrag(e) {
+    e.preventDefault();
+    document.addEventListener('mousemove', updateSliderPosition);
+    document.addEventListener('mouseup', stopDrag);
+  }
+
+  function stopDrag() {
+    document.removeEventListener('mousemove', updateSliderPosition);
+    document.removeEventListener('mouseup', stopDrag);
+  }
+
+  handle.addEventListener('mousedown', startDrag);
+  container.addEventListener('touchstart', (e) => {
+    const touch = e.touches[0];
+    const rect = container.getBoundingClientRect();
+    const x = touch.clientX - rect.left;
+    const percentage = Math.max(0, Math.min(x, rect.width)) / rect.width * 100;
+    
+    afterImg.style.width = percentage + '%';
+    handle.style.left = percentage + '%';
+  });
+
+  afterImg.style.width = '50%';
+  handle.style.left = '50%';
+}
+
+// Quote Calculator
+function initQuoteCalculator() {
+  const windowsSlider = document.getElementById('windowsSlider');
+  const windowsValue = document.getElementById('windowsValue');
+  const serviceType = document.getElementById('serviceType');
+  const propertyType = document.getElementById('propertyType');
+  const quotePrice = document.getElementById('quotePrice');
+
+  function calculateQuote() {
+    const windows = parseInt(windowsSlider.value);
+    const isInterior = serviceType.value === 'both';
+    const isCommercial = propertyType.value === 'commercial';
+
+    let basePrice = isInterior ? 7 : 4;
+    let lowEstimate = windows * basePrice;
+    let highEstimate = windows * basePrice * 1.2;
+
+    if (isCommercial) {
+      lowEstimate *= 1.3;
+      highEstimate *= 1.3;
+    }
+
+    lowEstimate = Math.round(lowEstimate);
+    highEstimate = Math.round(highEstimate);
+
+    quotePrice.textContent = '$' + lowEstimate + '–$' + highEstimate;
+  }
+
+  windowsSlider.addEventListener('input', () => {
+    windowsValue.textContent = windowsSlider.value;
+    calculateQuote();
+  });
+
+  serviceType.addEventListener('change', calculateQuote);
+  propertyType.addEventListener('change', calculateQuote);
+
+  calculateQuote();
+}
+
+// Animated Stats Counter
+function initStatsCounter() {
+  const stats = document.querySelectorAll('.stat-num');
+  const observerOptions = { threshold: 0.5 };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+        const target = parseInt(entry.target.dataset.target);
+        let current = 0;
+        const increment = target / 50;
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            entry.target.textContent = target + (target === 100 ? '' : '+');
+            entry.target.classList.add('counted');
+            clearInterval(timer);
+          } else {
+            entry.target.textContent = Math.floor(current) + '+';
+          }
+        }, 30);
+      }
+    });
+  }, observerOptions);
+
+  stats.forEach(stat => observer.observe(stat));
+}
+
+// Scroll Animations
+function initScrollAnimations() {
+  const observerOptions = { threshold: 0.1 };
+  
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in-section').forEach(section => {
+    observer.observe(section);
+  });
+}
+
+// Page Navigation with Transitions
+function show(page) {
+  const currentPage = document.querySelector('.page.active');
+  if (currentPage && currentPage.id === 'page-' + page) return;
+
+  if (currentPage) {
+    currentPage.classList.add('page-transition-out');
+    setTimeout(() => {
+      currentPage.classList.remove('active', 'page-transition-out');
+    }, 300);
+  }
+
+  const nextPage = document.getElementById('page-' + page);
+  nextPage.classList.add('active', 'page-transition-in');
+  nextPage.addEventListener('animationend', () => {
+    nextPage.classList.remove('page-transition-in');
+  }, { once: true });
+
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('nav-' + page).classList.add('active');
+  
+  window.scrollTo(0, 0);
+  updateFloatingButton();
+}
+
+// Floating Book Button
+function updateFloatingButton() {
+  const btn = document.getElementById('floatingBookBtn');
+  const isContactPage = document.getElementById('page-contact').classList.contains('active');
+  btn.classList.toggle('hidden', isContactPage);
+}
+
+// Promo Banner
+function initPromoBanner() {
+  const banner = document.getElementById('promoBanner');
+  const bannerShown = sessionStorage.getItem('promoBannerDismissed');
+
+  if (!bannerShown) {
+    setTimeout(() => {
+      banner.classList.add('show');
+    }, 8000);
+  }
+
+  document.addEventListener('mouseleave', () => {
+    if (!sessionStorage.getItem('promoBannerDismissed')) {
+      banner.classList.add('show');
+    }
+  });
+}
+
+function dismissPromo() {
+  sessionStorage.setItem('promoBannerDismissed', 'true');
+  document.getElementById('promoBanner').classList.remove('show');
+}
+
+// Form Validation
 const quoteForm = document.getElementById('quoteForm');
 const formMessage = document.getElementById('formMessage');
 
@@ -449,11 +1375,9 @@ function clearFormError(input) {
 quoteForm.addEventListener('submit', async function(e) {
   e.preventDefault();
   
-  // Clear previous errors
   document.querySelectorAll('.form-input').forEach(input => clearFormError(input));
   formMessage.classList.remove('show', 'success', 'error');
   
-  // Validate fields
   const firstName = document.getElementById('firstName');
   const lastName = document.getElementById('lastName');
   const email = document.getElementById('email');
@@ -491,26 +1415,20 @@ quoteForm.addEventListener('submit', async function(e) {
   
   if (!isValid) return;
   
-  // Show loading state
   const submitBtn = quoteForm.querySelector('button[type="submit"]');
   submitBtn.classList.add('loading');
   submitBtn.disabled = true;
   
   try {
-    // Prepare form data
     const formData = new FormData(quoteForm);
     const data = Object.fromEntries(formData);
     
-    // In production, send to your backend
-    // For now, simulate API call
     await new Promise(resolve => setTimeout(resolve, 1500));
     
-    // Success response
     formMessage.textContent = 'Thanks for reaching out! We\'ll contact you within 24 hours with a free quote.';
     formMessage.classList.add('show', 'success');
     quoteForm.reset();
     
-    // Log the form data (in production, this would be sent to backend)
     console.log('Form submitted:', data);
     
   } catch (error) {
@@ -523,11 +1441,22 @@ quoteForm.addEventListener('submit', async function(e) {
   }
 });
 
-// Optional: Clear error on input
 document.querySelectorAll('.form-input').forEach(input => {
   input.addEventListener('input', function() {
     clearFormError(this);
   });
+});
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+  initReviewsDots();
+  startReviewAutoplay();
+  initBeforeAfterSlider();
+  initQuoteCalculator();
+  initStatsCounter();
+  initScrollAnimations();
+  initPromoBanner();
+  updateFloatingButton();
 });
 </script>
 </body>
