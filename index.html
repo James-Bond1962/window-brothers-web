@@ -56,6 +56,34 @@
     to { opacity: 1; }
   }
 
+  @keyframes slideUp {
+    from {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInMessage {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes typingDots {
+    0%, 20% { opacity: 0.3; }
+    50% { opacity: 1; }
+    100% { opacity: 0.3; }
+  }
+
   .page-transition-out {
     animation: fadeOut 0.3s ease-out forwards;
   }
@@ -91,6 +119,251 @@
   
   .page { display: none; padding-top: 72px; min-height: 100vh; }
   .page.active { display: block; }
+
+  /* Chat Widget */
+  .chat-bubble {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 97;
+    width: 60px;
+    height: 60px;
+    background: var(--navy);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(13, 27, 42, 0.3);
+    transition: all 0.3s ease;
+    color: var(--white);
+    font-size: 1.5rem;
+  }
+
+  .chat-bubble.pulse {
+    animation: pulse 2s infinite;
+  }
+
+  .chat-bubble:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 25px rgba(13, 27, 42, 0.4);
+  }
+
+  .chat-bubble.hidden {
+    display: none;
+  }
+
+  /* Chat Window */
+  .chat-window {
+    position: fixed;
+    bottom: 100px;
+    right: 2rem;
+    z-index: 98;
+    width: 380px;
+    height: 500px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 8px 40px rgba(13, 27, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.95);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .chat-window.open {
+    transform: scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .chat-header {
+    background: var(--navy);
+    color: var(--white);
+    padding: 1.25rem;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .chat-header-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .chat-header-title h3 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .online-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .chat-close {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.25rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  .chat-close:hover {
+    opacity: 1;
+  }
+
+  .chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background: #fafbfc;
+  }
+
+  .chat-message {
+    display: flex;
+    animation: fadeInMessage 0.3s ease-out;
+  }
+
+  .chat-message.user {
+    justify-content: flex-end;
+  }
+
+  .chat-message.bot {
+    justify-content: flex-start;
+  }
+
+  .message-bubble {
+    max-width: 75%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .message-bubble.user {
+    background: var(--accent);
+    color: var(--white);
+    border-radius: 12px 4px 12px 12px;
+  }
+
+  .message-bubble.bot {
+    background: var(--light);
+    color: var(--navy);
+    border-radius: 4px 12px 12px 12px;
+  }
+
+  .message-time {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+    padding: 0 0.5rem;
+  }
+
+  .typing-indicator {
+    display: flex;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    background: var(--light);
+    border-radius: 12px;
+    width: fit-content;
+  }
+
+  .typing-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: typingDots 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  .quick-replies {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+  }
+
+  .quick-reply-btn {
+    background: var(--border);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+  }
+
+  .quick-reply-btn:hover {
+    background: var(--accent);
+    color: var(--white);
+    border-color: var(--accent);
+  }
+
+  .chat-input-area {
+    padding: 1rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .chat-input {
+    flex: 1;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .chat-input:focus {
+    border-color: var(--accent);
+  }
+
+  .chat-send-btn {
+    background: var(--accent);
+    border: none;
+    color: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .chat-send-btn:hover {
+    background: #1a6fd4;
+  }
 
   /* Floating Book Now Button */
   .floating-book-btn {
@@ -133,21 +406,10 @@
     color: var(--white);
     padding: 1.5rem 2rem;
     text-align: center;
-    z-index: 98;
+    z-index: 96;
     display: none;
     animation: slideUp 0.4s ease-out;
     box-shadow: 0 -4px 20px rgba(13, 27, 42, 0.2);
-  }
-
-  @keyframes slideUp {
-    from {
-      transform: translateY(100%);
-      opacity: 0;
-    }
-    to {
-      transform: translateY(0);
-      opacity: 1;
-    }
   }
 
   .promo-banner.show {
@@ -698,10 +960,53 @@
     .floating-book-btn { font-size: 0.75rem; padding: 0.7rem 1rem; }
     .promo-banner { flex-direction: column; gap: 1rem; text-align: center; }
     .promo-text { font-size: 1rem; }
+
+    /* Mobile chat window */
+    .chat-window {
+      width: 100%;
+      height: 100vh;
+      max-width: 100%;
+      bottom: 0;
+      right: 0;
+      border-radius: 0;
+    }
+
+    .chat-window.open {
+      animation: fadeInUp 0.3s ease-out;
+    }
+
+    .chat-bubble {
+      bottom: 1.5rem;
+      right: 1.5rem;
+    }
   }
 </style>
 </head>
 <body>
+
+<!-- Chat Widget -->
+<button class="chat-bubble" id="chatBubble" onclick="toggleChat()" title="Chat with us">
+  <i class="fas fa-comments"></i>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-title">
+      <h3>Window Brothers Support</h3>
+      <div class="online-dot"></div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chatMessages"></div>
+
+  <div class="chat-input-area">
+    <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKeypress(event)">
+    <button class="chat-send-btn" onclick="sendChatMessage()">
+      <i class="fas fa-paper-plane"></i>
+    </button>
+  </div>
+</div>
 
 <!-- Promo Banner -->
 <div class="promo-banner" id="promoBanner">
@@ -1108,12 +1413,322 @@
 </footer>
 
 <script>
+/* ============================================
+   CHAT WIDGET - AI CUSTOMER SUPPORT
+   ============================================ */
+
+const chatState = {
+  isOpen: false,
+  hasShowPulse: false,
+  leadCaptureStep: 0,
+  leadData: {
+    name: '',
+    address: '',
+    windows: '',
+    serviceType: '',
+    contact: ''
+  }
+};
+
+const knowledgeBase = {
+  greetings: ['hi', 'hello', 'hey', 'hi there', 'hello there'],
+  pricing: ['price', 'cost', 'how much', 'quote', 'rate', 'charge', 'pricing'],
+  services: ['service', 'offer', 'do you', 'what do', 'clean', 'washing', 'pressure', 'high rise', 'construction', 'available'],
+  booking: ['book', 'schedule', 'appointment', 'available', 'when', 'visit', 'reserve', 'calendar'],
+  area: ['area', 'location', 'ottawa', 'toronto', 'gta', 'where', 'serve'],
+  contact: ['phone', 'call', 'email', 'contact', 'reach', 'number', 'instagram'],
+  tucker: ['tucker', 'pole', 'water', 'system', 'equipment', 'technology', 'streak', 'purified']
+};
+
+function addMessage(text, isUser = false, showQuickReplies = false) {
+  const messagesContainer = document.getElementById('chatMessages');
+  const messageDiv = document.createElement('div');
+  messageDiv.className = `chat-message ${isUser ? 'user' : 'bot'}`;
+  
+  const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const bubble = document.createElement('div');
+  bubble.className = `message-bubble ${isUser ? 'user' : 'bot'}`;
+  bubble.innerHTML = text.replace(/\n/g, '<br>');
+  
+  const timeSpan = document.createElement('div');
+  timeSpan.className = 'message-time';
+  timeSpan.textContent = time;
+  
+  messageDiv.appendChild(bubble);
+  messageDiv.appendChild(timeSpan);
+  
+  if (showQuickReplies && !isUser) {
+    const quickReplies = document.createElement('div');
+    quickReplies.className = 'quick-replies';
+    
+    const replies = [
+      { text: 'Get a Quote', action: 'quote' },
+      { text: 'Our Services', action: 'services' },
+      { text: 'Contact Us', action: 'contact' }
+    ];
+    
+    replies.forEach(reply => {
+      const btn = document.createElement('button');
+      btn.className = 'quick-reply-btn';
+      btn.textContent = reply.text;
+      btn.onclick = () => handleQuickReply(reply.action);
+      quickReplies.appendChild(btn);
+    });
+    
+    messageDiv.appendChild(quickReplies);
+  }
+  
+  messagesContainer.appendChild(messageDiv);
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function showTypingIndicator() {
+  const messagesContainer = document.getElementById('chatMessages');
+  const messageDiv = document.createElement('div');
+  messageDiv.className = 'chat-message bot';
+  messageDiv.id = 'typingIndicator';
+  
+  const typing = document.createElement('div');
+  typing.className = 'typing-indicator';
+  for (let i = 0; i < 3; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'typing-dot';
+    typing.appendChild(dot);
+  }
+  
+  messageDiv.appendChild(typing);
+  messagesContainer.appendChild(messageDiv);
+  messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function removeTypingIndicator() {
+  const indicator = document.getElementById('typingIndicator');
+  if (indicator) indicator.remove();
+}
+
+function toggleChat() {
+  const bubble = document.getElementById('chatBubble');
+  const window_ = document.getElementById('chatWindow');
+  
+  chatState.isOpen = !chatState.isOpen;
+  
+  if (chatState.isOpen) {
+    window_.classList.add('open');
+    bubble.classList.remove('pulse');
+    chatState.hasShowPulse = true;
+    
+    if (document.getElementById('chatMessages').children.length === 0) {
+      const greeting = "Hi there! 👋 Welcome to Window Brothers. I can help you with pricing, booking, or answer any questions about our services. What can I help you with today?";
+      addMessage(greeting, false, true);
+    }
+  } else {
+    window_.classList.remove('open');
+  }
+}
+
+function handleChatKeypress(event) {
+  if (event.key === 'Enter') {
+    sendChatMessage();
+  }
+}
+
+function sendChatMessage() {
+  const input = document.getElementById('chatInput');
+  const message = input.value.trim();
+  
+  if (!message) return;
+  
+  addMessage(message, true);
+  input.value = '';
+  
+  setTimeout(() => {
+    showTypingIndicator();
+    const delay = Math.random() * 500 + 1000;
+    setTimeout(() => {
+      removeTypingIndicator();
+      const response = getAIResponse(message);
+      addMessage(response.text, false, response.showQuickReplies);
+    }, delay);
+  }, 300);
+}
+
+function getAIResponse(userMessage) {
+  const msg = userMessage.toLowerCase();
+  
+  // Lead capture flow
+  if (chatState.leadCaptureStep > 0) {
+    return handleLeadCapture(userMessage);
+  }
+  
+  // Check greeting
+  if (knowledgeBase.greetings.some(word => msg.includes(word))) {
+    return {
+      text: "Hey! Great to hear from you. Are you looking for a quote, want to know about our services, or do you have a specific question?",
+      showQuickReplies: true
+    };
+  }
+  
+  // Check pricing
+  if (knowledgeBase.pricing.some(word => msg.includes(word))) {
+    return {
+      text: "Great question! Our pricing is based on the number of windows and service type:\n\n💰 Exterior only: starting at $4 per window\n💰 Interior & exterior: starting at $7 per window\n💰 Commercial properties: custom quote\n\n🎉 First time customer? You get 25% OFF your first wash!\n\nWant me to put together an estimate for you?",
+      showQuickReplies: true
+    };
+  }
+  
+  // Check services
+  if (knowledgeBase.services.some(word => msg.includes(word))) {
+    return {
+      text: "We offer 6 amazing services:\n\n🏠 Residential Cleaning\n🏢 Commercial Cleaning\n🌿 Post-Construction\n❄️ Seasonal Deep Clean\n🪜 High-Rise Windows\n✨ Pressure Washing\n\nAll services use our Canadian-made Tucker water-fed pole system for streak-free results!\n\nWhich service interests you?",
+      showQuickReplies: true
+    };
+  }
+  
+  // Check booking
+  if (knowledgeBase.booking.some(word => msg.includes(word))) {
+    return {
+      text: "We'd love to book you in! We serve Ottawa and the Greater Toronto Area.\n\n📅 Mon–Fri: 8am–6pm\n📅 Saturday: 9am–4pm\n📅 Sunday: Closed\n\nWould you like me to take down your info so the team can reach out to confirm a time?",
+      showQuickReplies: true
+    };
+  }
+  
+  // Check area
+  if (knowledgeBase.area.some(word => msg.includes(word))) {
+    return {
+      text: "We currently serve Ottawa and the Greater Toronto Area. Not sure if you're in our zone? Just ask — we're always looking to expand!",
+      showQuickReplies: false
+    };
+  }
+  
+  // Check contact
+  if (knowledgeBase.contact.some(word => msg.includes(word))) {
+    return {
+      text: "You can reach us directly at:\n\n📞 343-540-6540\n📧 yrwindowwashing@gmail.com\n📸 @yrwindowwashing on Instagram\n\nWe typically respond within a few hours during business hours.",
+      showQuickReplies: false
+    };
+  }
+  
+  // Check Tucker
+  if (knowledgeBase.tucker.some(word => msg.includes(word))) {
+    return {
+      text: "We use a Canadian-made Tucker water-fed pole system — it delivers purified water directly to your windows for a streak-free finish every time, no harsh chemicals needed!",
+      showQuickReplies: false
+    };
+  }
+  
+  // Check if user wants to start lead capture
+  if (msg.includes('quote') || msg.includes('estimate') || msg.includes('yes') && chatState.leadCaptureStep === 0) {
+    chatState.leadCaptureStep = 1;
+    return {
+      text: "Awesome! Let me gather some info to put together the best estimate for you.\n\nWhat's your name?",
+      showQuickReplies: false
+    };
+  }
+  
+  // Fallback
+  return {
+    text: "That's a great question — I want to make sure you get the right answer! You can reach the team directly at 343-540-6540 or yrwindowwashing@gmail.com and they'll get back to you quickly.",
+    showQuickReplies: true
+  };
+}
+
+function handleLeadCapture(userInput) {
+  const step = chatState.leadCaptureStep;
+  
+  switch(step) {
+    case 1:
+      chatState.leadData.name = userInput;
+      chatState.leadCaptureStep = 2;
+      return {
+        text: `Nice to meet you, ${userInput}! 🤝\n\nWhat's your address or general area?`,
+        showQuickReplies: false
+      };
+    
+    case 2:
+      chatState.leadData.address = userInput;
+      chatState.leadCaptureStep = 3;
+      return {
+        text: "Got it! And roughly how many windows does your property have?",
+        showQuickReplies: false
+      };
+    
+    case 3:
+      chatState.leadData.windows = userInput;
+      chatState.leadCaptureStep = 4;
+      return {
+        text: "Perfect! Would you like exterior only, or interior and exterior cleaning?",
+        showQuickReplies: false
+      };
+    
+    case 4:
+      chatState.leadData.serviceType = userInput;
+      chatState.leadCaptureStep = 5;
+      return {
+        text: "Great! And the best phone number or email to reach you?",
+        showQuickReplies: false
+      };
+    
+    case 5:
+      chatState.leadData.contact = userInput;
+      chatState.leadCaptureStep = 0;
+      
+      // Calculate estimate
+      const windows = parseInt(chatState.leadData.windows) || 15;
+      const isInterior = chatState.leadData.serviceType.toLowerCase().includes('interior');
+      const basePrice = isInterior ? 7 : 4;
+      const lowEstimate = Math.round(windows * basePrice * 0.9);
+      const highEstimate = Math.round(windows * basePrice * 1.1);
+      
+      return {
+        text: `Perfect, ${chatState.leadData.name}! I've got all your details. 📋\n\nBased on what you've told me, your estimate is around $${lowEstimate}–$${highEstimate}.\n\nThe team will follow up at ${userInput} within a few hours. Is there anything else I can help you with?`,
+        showQuickReplies: true
+      };
+  }
+}
+
+function handleQuickReply(action) {
+  if (action === 'quote') {
+    chatState.leadCaptureStep = 1;
+    addMessage("I'd like to get a quote", true);
+    setTimeout(() => {
+      showTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        addMessage("Awesome! Let me gather some info to put together the best estimate for you.\n\nWhat's your name?", false, false);
+      }, 1000);
+    }, 300);
+  } else if (action === 'services') {
+    addMessage("Tell me about your services", true);
+    setTimeout(() => {
+      showTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = getAIResponse("services");
+        addMessage(response.text, false, response.showQuickReplies);
+      }, 1000);
+    }, 300);
+  } else if (action === 'contact') {
+    addMessage("How do I contact you?", true);
+    setTimeout(() => {
+      showTypingIndicator();
+      setTimeout(() => {
+        removeTypingIndicator();
+        const response = getAIResponse("contact");
+        addMessage(response.text, false, response.showQuickReplies);
+      }, 1000);
+    }, 300);
+  }
+}
+
+/* ============================================
+   REVIEWS CAROUSEL
+   ============================================ */
+
 let currentReview = 0;
 const reviews = document.querySelectorAll('.review-slide');
 const totalReviews = reviews.length;
 let reviewAutoplay;
 
-// Initialize reviews dots
 function initReviewsDots() {
   const dotsContainer = document.getElementById('reviewsDots');
   for (let i = 0; i < totalReviews; i++) {
@@ -1162,7 +1777,10 @@ function resetReviewAutoplay() {
   startReviewAutoplay();
 }
 
-// Before & After Slider
+/* ============================================
+   BEFORE & AFTER SLIDER
+   ============================================ */
+
 function initBeforeAfterSlider() {
   const container = document.querySelector('.before-after-container');
   const afterImg = document.getElementById('afterImg');
@@ -1203,7 +1821,10 @@ function initBeforeAfterSlider() {
   handle.style.left = '50%';
 }
 
-// Quote Calculator
+/* ============================================
+   QUOTE CALCULATOR
+   ============================================ */
+
 function initQuoteCalculator() {
   const windowsSlider = document.getElementById('windowsSlider');
   const windowsValue = document.getElementById('windowsValue');
@@ -1242,7 +1863,10 @@ function initQuoteCalculator() {
   calculateQuote();
 }
 
-// Animated Stats Counter
+/* ============================================
+   ANIMATED STATS COUNTER
+   ============================================ */
+
 function initStatsCounter() {
   const stats = document.querySelectorAll('.stat-num');
   const observerOptions = { threshold: 0.5 };
@@ -1270,7 +1894,10 @@ function initStatsCounter() {
   stats.forEach(stat => observer.observe(stat));
 }
 
-// Scroll Animations
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+
 function initScrollAnimations() {
   const observerOptions = { threshold: 0.1 };
   
@@ -1287,7 +1914,10 @@ function initScrollAnimations() {
   });
 }
 
-// Page Navigation with Transitions
+/* ============================================
+   PAGE NAVIGATION
+   ============================================ */
+
 function show(page) {
   const currentPage = document.querySelector('.page.active');
   if (currentPage && currentPage.id === 'page-' + page) return;
@@ -1312,14 +1942,16 @@ function show(page) {
   updateFloatingButton();
 }
 
-// Floating Book Button
 function updateFloatingButton() {
   const btn = document.getElementById('floatingBookBtn');
   const isContactPage = document.getElementById('page-contact').classList.contains('active');
   btn.classList.toggle('hidden', isContactPage);
 }
 
-// Promo Banner
+/* ============================================
+   PROMO BANNER
+   ============================================ */
+
 function initPromoBanner() {
   const banner = document.getElementById('promoBanner');
   const bannerShown = sessionStorage.getItem('promoBannerDismissed');
@@ -1342,7 +1974,10 @@ function dismissPromo() {
   document.getElementById('promoBanner').classList.remove('show');
 }
 
-// Form Validation
+/* ============================================
+   FORM VALIDATION & SUBMISSION
+   ============================================ */
+
 const quoteForm = document.getElementById('quoteForm');
 const formMessage = document.getElementById('formMessage');
 
@@ -1447,8 +2082,16 @@ document.querySelectorAll('.form-input').forEach(input => {
   });
 });
 
-// Initialize on page load
+/* ============================================
+   INITIALIZATION
+   ============================================ */
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Chat widget pulse
+  const chatBubble = document.getElementById('chatBubble');
+  chatBubble.classList.add('pulse');
+
+  // Initialize all features
   initReviewsDots();
   startReviewAutoplay();
   initBeforeAfterSlider();
