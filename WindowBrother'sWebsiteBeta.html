@@ -3,10 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Window Brothers</title>
+<title>Window Brothers - Professional Window Cleaning in Toronto</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   :root {
     --navy: #0d1b2a;
     --slate: #1e3a5f;
@@ -16,8 +17,11 @@
     --white: #ffffff;
     --muted: #6b7c93;
     --border: #e2eaf3;
+    --success: #10b981;
+    --error: #ef4444;
   }
   body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); }
+  
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; justify-content: space-between; align-items: center;
@@ -26,11 +30,12 @@
     border-bottom: 1px solid var(--border);
     backdrop-filter: blur(8px);
   }
-  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: 0.02em; color: var(--navy); }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: 0.02em; color: var(--navy); cursor: pointer; }
   .logo span { color: var(--accent); }
   .nav-links { display: flex; gap: 2.5rem; list-style: none; }
-  .nav-links a { font-size: 0.85rem; font-weight: 400; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+  .nav-links a { font-size: 0.85rem; font-weight: 400; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; border: none; background: none; }
   .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+  
   .page { display: none; padding-top: 72px; min-height: 100vh; }
   .page.active { display: block; }
 
@@ -39,8 +44,14 @@
   .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
   .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 1.5rem; }
   .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 340px; margin-bottom: 2.5rem; }
-  .btn-primary { display: inline-block; padding: 0.9rem 2rem; background: var(--accent); color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
-  .btn-primary:hover { background: #1a6fd4; transform: translateY(-1px); }
+  .btn-primary { display: inline-block; padding: 0.9rem 2rem; background: var(--accent); color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; border: none; cursor: pointer; text-decoration: none; transition: all 0.3s; border-radius: 2px; }
+  .btn-primary:hover { background: #1a6fd4; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(43,127,255,0.3); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-primary.loading { position: relative; color: transparent; }
+  .btn-primary.loading::after { content: ''; position: absolute; width: 16px; height: 16px; top: 50%; left: 50%; margin-left: -8px; margin-top: -8px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; border-top-color: var(--white); animation: spin 0.6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
   .hero-right { background: var(--sky); display: flex; align-items: center; justify-content: center; padding: 4rem; position: relative; overflow: hidden; }
   .hero-graphic { width: 280px; height: 380px; background: var(--white); border-radius: 2px; box-shadow: 0 40px 80px rgba(13,27,42,0.12); display: flex; flex-direction: column; overflow: hidden; position: relative; }
   .glass-pane { flex: 1; background: linear-gradient(135deg, #e8f4fd 0%, #c5e3f7 50%, #ddeeff 100%); position: relative; display: flex; align-items: center; justify-content: center; }
@@ -81,7 +92,8 @@
   .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--navy); margin-bottom: 0.75rem; }
   .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
   .pricing-row { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; gap: 1.5rem; }
-  .price-card { border: 1px solid var(--border); padding: 2rem; }
+  .price-card { border: 1px solid var(--border); padding: 2rem; transition: all 0.2s; }
+  .price-card:hover { border-color: var(--accent); box-shadow: 0 8px 16px rgba(13,27,42,0.08); }
   .price-tier { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
   .price-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--navy); }
   .price-per { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
@@ -95,25 +107,67 @@
   .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
   .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
   .contact-detail-val { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  .contact-detail-val a { color: inherit; text-decoration: none; transition: opacity 0.2s; }
+  .contact-detail-val a:hover { opacity: 0.8; }
   .contact-right { background: var(--light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
   .contact-right .section-title { font-size: 2.5rem; }
   .form-group { margin-bottom: 1.25rem; }
   .form-label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
-  .form-input { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy); outline: none; transition: border-color 0.2s; border-radius: 0; }
-  .form-input:focus { border-color: var(--accent); }
+  .form-label .required { color: var(--error); }
+  .form-input { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy); outline: none; border-radius: 2px; transition: border-color 0.2s; }
+  .form-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(43,127,255,0.1); }
+  .form-input.error { border-color: var(--error); }
+  .form-error { font-size: 0.75rem; color: var(--error); margin-top: 0.25rem; display: none; }
+  .form-error.show { display: block; }
   textarea.form-input { resize: vertical; min-height: 120px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
   .submit-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; }
+  .form-message { font-size: 0.9rem; padding: 0.75rem 1rem; border-radius: 2px; margin-top: 1rem; display: none; }
+  .form-message.show { display: block; }
+  .form-message.success { background: rgba(16,185,129,0.1); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+  .form-message.error { background: rgba(239,68,68,0.1); color: var(--error); border: 1px solid rgba(239,68,68,0.3); }
 
-  footer { background: var(--navy); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  footer { background: var(--navy); padding: 3rem 4rem; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3rem; }
+  .footer-section { display: flex; flex-direction: column; }
+  .footer-title { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.5rem; }
+  .footer-links a { font-size: 0.85rem; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.9); }
+  .footer-bottom { grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
   .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.4); }
   .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+  /* Mobile Responsive */
+  @media (max-width: 1024px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .hero-left, .hero-right, .about-left, .about-right, .contact-left, .contact-right { padding: 4rem 2rem; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-row { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem; }
+    .stat:last-child { border-bottom: none; }
+    footer { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; font-size: 0.75rem; }
+    .hero-left, .about-left, .contact-left { padding: 3rem 1.5rem; }
+    .hero-title { font-size: 2.5rem; }
+    .section-title { font-size: 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .pricing-row { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo">Window <span>Brothers</span></div>
+  <div class="logo" onclick="show('home')">Window <span>Brothers</span></div>
   <ul class="nav-links">
     <li><a onclick="show('home')" class="active" id="nav-home">Home</a></li>
     <li><a onclick="show('about')" id="nav-about">About</a></li>
@@ -157,8 +211,8 @@
       <div class="section-label">Our Story</div>
       <h2 class="section-title">Brothers in the<br>business of clean</h2>
       <div class="section-body">
-        <p>Window Brothers was founded with one simple belief: every building deserves to let the light in. What started as two brothers with squeegees has grown into one of Toronto's most trusted window washing services.</p>
-        <p>We take pride in our attention to detail, our reliability, and our commitment to leaving every window spotless — every single time.</p>
+        <p>Window Brothers was founded with one simple belief: every building deserves to let the light in. What started as two brothers with squeegees has grown into one of Toronto's most trusted window cleaning companies.</p>
+        <p>We take pride in our attention to detail, our reliability, and our commitment to leaving every window spotless — every single time. Whether it's a historic home, a modern office tower, or a busy retail storefront, we treat every project with the same level of care and professionalism.</p>
       </div>
     </div>
     <div class="about-right">
@@ -266,13 +320,13 @@
       <div class="contact-detail">
         <div>
           <div class="contact-detail-label">Phone</div>
-          <div class="contact-detail-val">(416) 555-0198</div>
+          <div class="contact-detail-val"><a href="tel:+14165550198">(416) 555-0198</a></div>
         </div>
       </div>
       <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
         <div>
           <div class="contact-detail-label">Email</div>
-          <div class="contact-detail-val">hello@windowbrothers.ca</div>
+          <div class="contact-detail-val"><a href="mailto:hello@windowbrothers.ca">hello@windowbrothers.ca</a></div>
         </div>
       </div>
       <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
@@ -285,38 +339,72 @@
     <div class="contact-right">
       <div class="section-label">Free Quote</div>
       <h2 class="section-title">Get in touch</h2>
-      <br>
-      <div class="form-row">
-        <div class="form-group">
-          <label class="form-label">First Name</label>
-          <input class="form-input" type="text" placeholder="John">
+      <form id="quoteForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">First Name <span class="required">*</span></label>
+            <input class="form-input" type="text" id="firstName" name="firstName" placeholder="John" required>
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Last Name <span class="required">*</span></label>
+            <input class="form-input" type="text" id="lastName" name="lastName" placeholder="Smith" required>
+            <div class="form-error"></div>
+          </div>
         </div>
         <div class="form-group">
-          <label class="form-label">Last Name</label>
-          <input class="form-input" type="text" placeholder="Smith">
+          <label class="form-label">Email <span class="required">*</span></label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="john@email.com" required>
+          <div class="form-error"></div>
         </div>
-      </div>
-      <div class="form-group">
-        <label class="form-label">Email</label>
-        <input class="form-input" type="email" placeholder="john@email.com">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Phone</label>
-        <input class="form-input" type="tel" placeholder="(416) 000-0000">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Tell us about your project</label>
-        <textarea class="form-input" placeholder="Home or commercial? How many windows? Any special requirements?"></textarea>
-      </div>
-      <button class="btn-primary" style="width:100%; text-align:center;">Send Message</button>
-      <div class="submit-note">We typically respond within a few hours during business days.</div>
+        <div class="form-group">
+          <label class="form-label">Phone <span class="required">*</span></label>
+          <input class="form-input" type="tel" id="phone" name="phone" placeholder="(416) 000-0000" required>
+          <div class="form-error"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tell us about your project <span class="required">*</span></label>
+          <textarea class="form-input" id="project" name="project" placeholder="Home or commercial? How many windows? Any special requirements?" required></textarea>
+          <div class="form-error"></div>
+        </div>
+        <button class="btn-primary" type="submit" style="width:100%; text-align:center;">Send Message</button>
+        <div class="form-message" id="formMessage"></div>
+        <div class="submit-note">We typically respond within a few hours during business days.</div>
+      </form>
     </div>
   </div>
 </div>
 
 <footer>
-  <div class="footer-logo">Window Brothers</div>
-  <div class="footer-copy">© 2026 Window Brothers. Toronto, ON.</div>
+  <div class="footer-section">
+    <div class="footer-title">Quick Links</div>
+    <ul class="footer-links">
+      <li><a onclick="show('home')">Home</a></li>
+      <li><a onclick="show('about')">About Us</a></li>
+      <li><a onclick="show('services')">Services</a></li>
+      <li><a onclick="show('contact')">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-section">
+    <div class="footer-title">Contact Info</div>
+    <ul class="footer-links">
+      <li><a href="tel:+14165550198">(416) 555-0198</a></li>
+      <li><a href="mailto:hello@windowbrothers.ca">hello@windowbrothers.ca</a></li>
+      <li>Toronto, ON</li>
+    </ul>
+  </div>
+  <div class="footer-section">
+    <div class="footer-title">Service Hours</div>
+    <ul class="footer-links">
+      <li>Mon-Fri: 8am - 6pm</li>
+      <li>Saturday: 9am - 4pm</li>
+      <li>Sunday: Closed</li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-logo">Window Brothers</div>
+    <div class="footer-copy">© 2026 Window Brothers. Toronto, ON. All rights reserved.</div>
+  </div>
 </footer>
 
 <script>
@@ -327,6 +415,120 @@ function show(page) {
   document.getElementById('nav-' + page).classList.add('active');
   window.scrollTo(0, 0);
 }
+
+// Form validation and submission
+const quoteForm = document.getElementById('quoteForm');
+const formMessage = document.getElementById('formMessage');
+
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function validatePhone(phone) {
+  return /^[\d\s\-\(\)]+$/.test(phone) && phone.replace(/\D/g, '').length >= 10;
+}
+
+function showFormError(input, message) {
+  input.classList.add('error');
+  const errorDiv = input.parentElement.querySelector('.form-error');
+  if (errorDiv) {
+    errorDiv.textContent = message;
+    errorDiv.classList.add('show');
+  }
+}
+
+function clearFormError(input) {
+  input.classList.remove('error');
+  const errorDiv = input.parentElement.querySelector('.form-error');
+  if (errorDiv) {
+    errorDiv.textContent = '';
+    errorDiv.classList.remove('show');
+  }
+}
+
+quoteForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // Clear previous errors
+  document.querySelectorAll('.form-input').forEach(input => clearFormError(input));
+  formMessage.classList.remove('show', 'success', 'error');
+  
+  // Validate fields
+  const firstName = document.getElementById('firstName');
+  const lastName = document.getElementById('lastName');
+  const email = document.getElementById('email');
+  const phone = document.getElementById('phone');
+  const project = document.getElementById('project');
+  
+  let isValid = true;
+  
+  if (!firstName.value.trim()) {
+    showFormError(firstName, 'First name is required');
+    isValid = false;
+  }
+  if (!lastName.value.trim()) {
+    showFormError(lastName, 'Last name is required');
+    isValid = false;
+  }
+  if (!email.value.trim()) {
+    showFormError(email, 'Email is required');
+    isValid = false;
+  } else if (!validateEmail(email.value)) {
+    showFormError(email, 'Please enter a valid email');
+    isValid = false;
+  }
+  if (!phone.value.trim()) {
+    showFormError(phone, 'Phone is required');
+    isValid = false;
+  } else if (!validatePhone(phone.value)) {
+    showFormError(phone, 'Please enter a valid phone number');
+    isValid = false;
+  }
+  if (!project.value.trim()) {
+    showFormError(project, 'Project details are required');
+    isValid = false;
+  }
+  
+  if (!isValid) return;
+  
+  // Show loading state
+  const submitBtn = quoteForm.querySelector('button[type="submit"]');
+  submitBtn.classList.add('loading');
+  submitBtn.disabled = true;
+  
+  try {
+    // Prepare form data
+    const formData = new FormData(quoteForm);
+    const data = Object.fromEntries(formData);
+    
+    // In production, send to your backend
+    // For now, simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    // Success response
+    formMessage.textContent = 'Thanks for reaching out! We\'ll contact you within 24 hours with a free quote.';
+    formMessage.classList.add('show', 'success');
+    quoteForm.reset();
+    
+    // Log the form data (in production, this would be sent to backend)
+    console.log('Form submitted:', data);
+    
+  } catch (error) {
+    formMessage.textContent = 'There was an error submitting your request. Please try again or call us directly.';
+    formMessage.classList.add('show', 'error');
+    console.error('Form submission error:', error);
+  } finally {
+    submitBtn.classList.remove('loading');
+    submitBtn.disabled = false;
+  }
+});
+
+// Optional: Clear error on input
+document.querySelectorAll('.form-input').forEach(input => {
+  input.addEventListener('input', function() {
+    clearFormError(this);
+  });
+});
 </script>
 </body>
 </html>
