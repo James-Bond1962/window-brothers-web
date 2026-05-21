@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Window Brothers</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #0d1b2a;
+    --slate: #1e3a5f;
+    --sky: #ddeeff;
+    --accent: #2b7fff;
+    --light: #f7f9fc;
+    --white: #ffffff;
+    --muted: #6b7c93;
+    --border: #e2eaf3;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--navy); }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(255,255,255,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+  }
+  .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; letter-spacing: 0.02em; color: var(--navy); }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 400; color: var(--muted); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--navy); }
+  .page { display: none; padding-top: 72px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
+  .hero-left { background: var(--navy); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; font-weight: 300; line-height: 1.1; color: var(--white); margin-bottom: 1.5rem; }
+  .hero-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.8; max-width: 340px; margin-bottom: 2.5rem; }
+  .btn-primary { display: inline-block; padding: 0.9rem 2rem; background: var(--accent); color: var(--white); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; border: none; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #1a6fd4; transform: translateY(-1px); }
+  .hero-right { background: var(--sky); display: flex; align-items: center; justify-content: center; padding: 4rem; position: relative; overflow: hidden; }
+  .hero-graphic { width: 280px; height: 380px; background: var(--white); border-radius: 2px; box-shadow: 0 40px 80px rgba(13,27,42,0.12); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+  .glass-pane { flex: 1; background: linear-gradient(135deg, #e8f4fd 0%, #c5e3f7 50%, #ddeeff 100%); position: relative; display: flex; align-items: center; justify-content: center; }
+  .sparkle { position: absolute; }
+  .sparkle::before { content: '✦'; font-size: 1.2rem; color: white; opacity: 0.9; }
+  .sparkle:nth-child(1) { top: 18%; left: 22%; }
+  .sparkle:nth-child(2) { top: 55%; right: 20%; font-size: 0.8rem; }
+  .sparkle:nth-child(3) { bottom: 25%; left: 38%; }
+  .squeegee { position: absolute; top: 30%; left: 10%; right: 10%; height: 4px; background: var(--navy); border-radius: 2px; }
+  .squeegee::after { content: ''; display: block; position: absolute; bottom: -12px; left: 0; right: 0; height: 10px; background: rgba(200,230,250,0.6); border-radius: 0 0 2px 2px; }
+  .hero-card-label { padding: 1rem 1.25rem; background: var(--white); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.05em; border-top: 1px solid var(--border); }
+
+  .stats { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); }
+  .stat { padding: 2.5rem 3rem; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; color: var(--navy); }
+  .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
+  .about-left { background: var(--light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .section-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.5rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; line-height: 1.15; color: var(--navy); margin-bottom: 1.5rem; }
+  .section-body { font-size: 0.95rem; line-height: 1.9; color: var(--muted); max-width: 400px; }
+  .section-body p { margin-bottom: 1rem; }
+  .about-right { background: var(--navy); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+  .value-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.75rem; }
+  .value-item:last-child { border-bottom: none; }
+  .value-num { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .value-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 400; color: var(--white); margin-bottom: 0.4rem; }
+  .value-desc { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  .services-wrap { padding: 6rem 4rem; background: var(--white); }
+  .services-header { max-width: 500px; margin-bottom: 4rem; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+  .service-card { background: var(--white); padding: 2.5rem 2rem; transition: background 0.2s; cursor: default; }
+  .service-card:hover { background: var(--light); }
+  .service-icon { font-size: 1.5rem; margin-bottom: 1.25rem; }
+  .service-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 500; color: var(--navy); margin-bottom: 0.75rem; }
+  .service-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.8; }
+  .pricing-row { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 4rem; gap: 1.5rem; }
+  .price-card { border: 1px solid var(--border); padding: 2rem; }
+  .price-tier { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.75rem; }
+  .price-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--navy); }
+  .price-per { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .price-features { list-style: none; font-size: 0.85rem; color: var(--muted); line-height: 2; }
+  .price-features li::before { content: '— '; color: var(--accent); }
+
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: calc(100vh - 72px); }
+  .contact-left { background: var(--navy); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .contact-left .section-title { color: var(--white); }
+  .contact-left .section-body { color: rgba(255,255,255,0.5); max-width: 340px; }
+  .contact-detail { display: flex; align-items: flex-start; gap: 1rem; margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .contact-detail-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.25rem; }
+  .contact-detail-val { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+  .contact-right { background: var(--light); padding: 6rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .contact-right .section-title { font-size: 2.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-label { display: block; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-input { width: 100%; padding: 0.85rem 1rem; border: 1px solid var(--border); background: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--navy); outline: none; transition: border-color 0.2s; border-radius: 0; }
+  .form-input:focus { border-color: var(--accent); }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-note { font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; }
+
+  footer { background: var(--navy); padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.4); }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Window <span>Brothers</span></div>
+  <ul class="nav-links">
+    <li><a onclick="show('home')" class="active" id="nav-home">Home</a></li>
+    <li><a onclick="show('about')" id="nav-about">About</a></li>
+    <li><a onclick="show('services')" id="nav-services">Services</a></li>
+    <li><a onclick="show('contact')" id="nav-contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Toronto's Window Washing Experts</div>
+      <h1 class="hero-title">Crystal Clear.<br>Every Time.</h1>
+      <p class="hero-sub">Professional window washing for homes and businesses across the GTA. We make your windows spotless — guaranteed.</p>
+      <a class="btn-primary" onclick="show('contact')">Get a Free Quote</a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-graphic">
+        <div class="glass-pane">
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="sparkle"></div>
+          <div class="squeegee"></div>
+        </div>
+        <div class="hero-card-label">Streak-free • Fully insured • Same-day available</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Happy Clients</div></div>
+    <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction Rate</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Brothers in the<br>business of clean</h2>
+      <div class="section-body">
+        <p>Window Brothers was founded with one simple belief: every building deserves to let the light in. What started as two brothers with squeegees has grown into one of Toronto's most trusted window washing services.</p>
+        <p>We take pride in our attention to detail, our reliability, and our commitment to leaving every window spotless — every single time.</p>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="section-label" style="color: rgba(255,255,255,0.35);">What drives us</div>
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div class="value-title">Quality above all</div>
+        <div class="value-desc">We never cut corners. Every window is cleaned with professional-grade solutions and technique.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div class="value-title">Reliability you can count on</div>
+        <div class="value-desc">We show up when we say we will. On time, fully equipped, ready to work.</div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div class="value-title">Fully insured & certified</div>
+        <div class="value-desc">Your property is in safe hands. We're fully insured for both residential and commercial work.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="page-services">
+  <div class="services-wrap">
+    <div class="services-header">
+      <div class="section-label">What we offer</div>
+      <h2 class="section-title" style="font-size:2.8rem;">Services built<br>for every need</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <div class="service-name">Residential Cleaning</div>
+        <div class="service-desc">Interior and exterior window cleaning for homes of all sizes. Screens, tracks, and frames included.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Commercial Cleaning</div>
+        <div class="service-desc">Storefronts, office buildings, and commercial properties. Flexible scheduling to minimize disruption.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <div class="service-name">Post-Construction</div>
+        <div class="service-desc">Heavy-duty cleaning to remove stickers, paint, and debris from new builds and renovations.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">❄️</div>
+        <div class="service-name">Seasonal Deep Clean</div>
+        <div class="service-desc">Spring and fall packages to keep your windows in top condition year-round.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪜</div>
+        <div class="service-name">High-Rise Windows</div>
+        <div class="service-desc">Certified rope access technicians for multi-story buildings and hard-to-reach windows.</div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <div class="service-name">Pressure Washing</div>
+        <div class="service-desc">Exterior surfaces, driveways, and building facades. Complete exterior cleaning packages available.</div>
+      </div>
+    </div>
+    <div class="pricing-row">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-num">$79</div>
+        <div class="price-per">starting from / visit</div>
+        <ul class="price-features">
+          <li>Up to 10 windows</li>
+          <li>Exterior only</li>
+          <li>Residential homes</li>
+        </ul>
+      </div>
+      <div class="price-card" style="border-color: var(--accent); border-width: 2px;">
+        <div class="price-tier">Most Popular</div>
+        <div class="price-num">$149</div>
+        <div class="price-per">starting from / visit</div>
+        <ul class="price-features">
+          <li>Up to 20 windows</li>
+          <li>Interior & exterior</li>
+          <li>Screens & tracks</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Commercial</div>
+        <div class="price-num">Custom</div>
+        <div class="price-per">quote / project</div>
+        <ul class="price-features">
+          <li>Storefronts & offices</li>
+          <li>Recurring service plans</li>
+          <li>Priority scheduling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="page-contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <div class="section-label" style="color: rgba(255,255,255,0.4);">Reach out</div>
+      <h2 class="section-title" style="color: white;">Let's get your<br>windows gleaming</h2>
+      <div class="section-body"><p>Fill out the form and we'll get back to you within 24 hours with a free, no-obligation quote.</p></div>
+      <div class="contact-detail">
+        <div>
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-val">(416) 555-0198</div>
+        </div>
+      </div>
+      <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
+        <div>
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-val">hello@windowbrothers.ca</div>
+        </div>
+      </div>
+      <div class="contact-detail" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: 1.5rem;">
+        <div>
+          <div class="contact-detail-label">Service Area</div>
+          <div class="contact-detail-val">Toronto & Greater Toronto Area</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="section-label">Free Quote</div>
+      <h2 class="section-title">Get in touch</h2>
+      <br>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="john@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input class="form-input" type="tel" placeholder="(416) 000-0000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tell us about your project</label>
+        <textarea class="form-input" placeholder="Home or commercial? How many windows? Any special requirements?"></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; text-align:center;">Send Message</button>
+      <div class="submit-note">We typically respond within a few hours during business days.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Window Brothers</div>
+  <div class="footer-copy">© 2026 Window Brothers. Toronto, ON.</div>
+</footer>
+
+<script>
+function show(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
